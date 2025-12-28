@@ -1,0 +1,18 @@
+build-idx:
+  generated-by: csolution version 2.12.0+p41-gfeadfc5e
+  csolution: project.csolution.yml
+  cbuild-run: out/project+rtthread.cbuild-run.yml
+  tmpdir: tmp
+  cprojects:
+    - cproject: project.cproject.yml
+  cbuilds:
+    - cbuild: out/project/rtthread/project+rtthread.cbuild.yml
+      project: project
+      configuration: +rtthread
+      messages:
+        warnings:
+          - file 'D:/opensource/rt-thread-v5.2.2/bsp/stm32/stm32h743-fire-H743XIH6pro/.cmsis/project+rtthread.dbgconf' not found; use --update-rte
+        info:
+          - project.cbuild-pack.yml - file is already up-to-date
+          - project+rtthread.cbuild-run.yml - file is already up-to-date
+          - project+rtthread.cbuild.yml - file is already up-to-date

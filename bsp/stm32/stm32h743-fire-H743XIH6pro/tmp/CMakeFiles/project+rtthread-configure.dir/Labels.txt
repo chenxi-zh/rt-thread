@@ -1,0 +1,10 @@
+# Target labels
+ project+rtthread
+# Source files and their labels
+D:/opensource/rt-thread-v5.2.2/bsp/stm32/stm32h743-fire-H743XIH6pro/tmp/CMakeFiles/project+rtthread-configure
+D:/opensource/rt-thread-v5.2.2/bsp/stm32/stm32h743-fire-H743XIH6pro/tmp/CMakeFiles/project+rtthread-configure.rule
+D:/opensource/rt-thread-v5.2.2/bsp/stm32/stm32h743-fire-H743XIH6pro/tmp/project+rtthread/src/project+rtthread-stamp/project+rtthread-configure.rule
+D:/opensource/rt-thread-v5.2.2/bsp/stm32/stm32h743-fire-H743XIH6pro/tmp/project+rtthread/src/project+rtthread-stamp/project+rtthread-patch.rule
+D:/opensource/rt-thread-v5.2.2/bsp/stm32/stm32h743-fire-H743XIH6pro/tmp/project+rtthread/src/project+rtthread-stamp/project+rtthread-update.rule
+D:/opensource/rt-thread-v5.2.2/bsp/stm32/stm32h743-fire-H743XIH6pro/tmp/project+rtthread/src/project+rtthread-stamp/project+rtthread-download.rule
+D:/opensource/rt-thread-v5.2.2/bsp/stm32/stm32h743-fire-H743XIH6pro/tmp/project+rtthread/src/project+rtthread-stamp/project+rtthread-mkdir.rule

@@ -1,0 +1,9 @@
+1 out of 1 target(s) converted
+Created solution: D:/opensource/rt-thread-v5.2.2/bsp/stm32/stm32h743-fire-H743XIH6pro/project.csolution.yml
+With projects:
+- D:/opensource/rt-thread-v5.2.2/bsp/stm32/stm32h743-fire-H743XIH6pro/project.cproject.yml
+Error: 0 error(s), 1 warning(s):
+Warnings:
+	The target "rtthread" is configured with following user commands which should be run manually:
+            After Build/Rebuild
+                fromelf --bin !L --output rtthread.bin

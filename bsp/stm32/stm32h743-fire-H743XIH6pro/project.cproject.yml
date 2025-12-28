@@ -1,0 +1,312 @@
+project:
+  packs:
+    - pack: Keil::STM32H7xx_DFP@^4.1.3
+  setups:
+    - setup: Options for rtthread
+      processor:
+        fpu: dp
+      add-path:
+        - applications
+        - board/CubeMX_Config/Inc
+        - ../../../libcpu/arm/common
+        - ../../../components/drivers/include
+        - ../../../components/libc/posix/io/epoll
+        - ../../../components/finsh
+        - ../../../components/libc/compilers/common/extension/fcntl/octal
+        - .
+        - ../../../libcpu/arm/cortex-m7
+        - ../../../components/libc/posix/io/poll
+        - ../libraries/STM32H7xx_HAL/CMSIS/Device/ST/STM32H7xx/Include
+        - ../libraries/STM32H7xx_HAL/STM32H7xx_HAL_Driver/Inc
+        - ../../../components/drivers/phy
+        - ../libraries/HAL_Drivers
+        - ../../../components/libc/posix/ipc
+        - ../../../components/libc/posix/io/eventfd
+        - ../libraries/HAL_Drivers/CMSIS/Include
+        - ../../../components/net/utest
+        - ../libraries/HAL_Drivers/drivers/config
+        - board
+        - ../../../include
+        - ../../../components/libc/compilers/common/extension
+        - ../../../components/drivers/smp_call
+        - ../../../components/libc/compilers/common/include
+        - ../libraries/HAL_Drivers/drivers
+      debug: "on"
+      define:
+        - RT_USING_ARMLIBC
+        - RT_USING_LIBC
+        - USE_HAL_DRIVER
+        - __STDC_LIMIT_MACROS
+        - __CLK_TCK: RT_TICK_PER_SECOND
+        - STM32H743xx
+        - __RTTHREAD__
+      misc:
+        - C:
+            - -std=c99
+          C-CPP:
+            - -fno-rtti
+            - -funsigned-char
+            - -fshort-enums
+            - -fshort-wchar
+            - -ffunction-sections
+            - -Wno-packed
+            - -Wno-missing-variable-declarations
+            - -Wno-missing-prototypes
+            - -Wno-missing-noreturn
+            - -Wno-sign-conversion
+            - -Wno-nonportable-include-path
+            - -Wno-reserved-id-macro
+            - -Wno-unused-macros
+            - -Wno-documentation-unknown-command
+            - -Wno-documentation
+            - -Wno-license-management
+            - -Wno-parentheses-equality
+          CPP:
+            - -xc++
+            - -std=c++03
+            - -fno-exceptions
+          ASM:
+            - -masm=auto
+          Link:
+            - --map
+            - --load_addr_map_info
+            - --xref
+            - --callgraph
+            - --symbols
+            - --info sizes
+            - --info totals
+            - --info unused
+            - --info veneers
+            - --strict
+            - --summary_stderr
+            - --info summarysizes
+  linker:
+    - script: board/linker_scripts/link.sct
+  groups:
+    - group: Applications
+      files:
+        - file: applications/main.c
+    - group: Compiler
+      files:
+        - file: ../../../components/libc/compilers/armlibc/syscall_mem.c
+        - file: ../../../components/libc/compilers/armlibc/syscalls.c
+        - file: ../../../components/libc/compilers/common/cctype.c
+        - file: ../../../components/libc/compilers/common/cstdlib.c
+        - file: ../../../components/libc/compilers/common/cstring.c
+        - file: ../../../components/libc/compilers/common/ctime.c
+        - file: ../../../components/libc/compilers/common/cunistd.c
+        - file: ../../../components/libc/compilers/common/cwchar.c
+    - group: DeviceDrivers
+      files:
+        - file: ../../../components/drivers/core/device.c
+          define:
+            - __RT_IPC_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../components/drivers/ipc/completion_comm.c
+          define:
+            - __RT_IPC_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../components/drivers/ipc/completion_up.c
+          define:
+            - __RT_IPC_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../components/drivers/ipc/condvar.c
+          define:
+            - __RT_IPC_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../components/drivers/ipc/dataqueue.c
+          define:
+            - __RT_IPC_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../components/drivers/ipc/pipe.c
+          define:
+            - __RT_IPC_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../components/drivers/ipc/ringblk_buf.c
+          define:
+            - __RT_IPC_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../components/drivers/ipc/ringbuffer.c
+          define:
+            - __RT_IPC_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../components/drivers/ipc/waitqueue.c
+          define:
+            - __RT_IPC_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../components/drivers/ipc/workqueue.c
+          define:
+            - __RT_IPC_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../components/drivers/pin/dev_pin.c
+          define:
+            - __RT_IPC_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../components/drivers/serial/dev_serial.c
+          define:
+            - __RT_IPC_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+    - group: Drivers
+      files:
+        - file: ../libraries/STM32H7xx_HAL/CMSIS/Device/ST/STM32H7xx/Source/Templates/arm/startup_stm32h743xx.s
+        - file: board/CubeMX_Config/Src/stm32h7xx_hal_msp.c
+        - file: board/board.c
+        - file: ../libraries/HAL_Drivers/drivers/drv_gpio.c
+        - file: ../libraries/HAL_Drivers/drivers/drv_usart.c
+        - file: ../libraries/HAL_Drivers/drv_common.c
+    - group: Finsh
+      files:
+        - file: ../../../components/finsh/shell.c
+        - file: ../../../components/finsh/cmd.c
+        - file: ../../../components/finsh/msh.c
+        - file: ../../../components/finsh/msh_parse.c
+    - group: Kernel
+      files:
+        - file: ../../../src/clock.c
+          define:
+            - __RT_KERNEL_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../src/components.c
+          define:
+            - __RT_KERNEL_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../src/cpu_up.c
+          define:
+            - __RT_KERNEL_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../src/defunct.c
+          define:
+            - __RT_KERNEL_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../src/idle.c
+          define:
+            - __RT_KERNEL_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../src/ipc.c
+          define:
+            - __RT_KERNEL_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../src/irq.c
+          define:
+            - __RT_KERNEL_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../src/kservice.c
+          define:
+            - __RT_KERNEL_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../src/mem.c
+          define:
+            - __RT_KERNEL_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../src/mempool.c
+          define:
+            - __RT_KERNEL_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../src/object.c
+          define:
+            - __RT_KERNEL_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../src/scheduler_comm.c
+          define:
+            - __RT_KERNEL_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../src/scheduler_up.c
+          define:
+            - __RT_KERNEL_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../src/thread.c
+          define:
+            - __RT_KERNEL_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../../../src/timer.c
+          define:
+            - __RT_KERNEL_SOURCE__
+          misc:
+            - CPP:
+                - -xc++
+    - group: klibc
+      files:
+        - file: ../../../src/klibc/kstring.c
+        - file: ../../../src/klibc/kerrno.c
+        - file: ../../../src/klibc/kstdio.c
+        - file: ../../../src/klibc/rt_vsscanf.c
+        - file: ../../../src/klibc/rt_vsnprintf_tiny.c
+    - group: libcpu
+      files:
+        - file: ../../../libcpu/arm/common/atomic_arm.c
+        - file: ../../../libcpu/arm/common/div0.c
+        - file: ../../../libcpu/arm/common/showmem.c
+        - file: ../../../libcpu/arm/cortex-m7/context_rvds.S
+        - file: ../../../libcpu/arm/cortex-m7/cpu_cache.c
+        - file: ../../../libcpu/arm/cortex-m7/cpuport.c
+    - group: Libraries
+      files:
+        - file: ../libraries/STM32H7xx_HAL/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c
+        - file: ../libraries/STM32H7xx_HAL/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc.c
+        - file: ../libraries/STM32H7xx_HAL/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c
+        - file: ../libraries/STM32H7xx_HAL/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_usart.c
+        - file: ../libraries/STM32H7xx_HAL/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.c
+        - file: ../libraries/STM32H7xx_HAL/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c
+        - file: ../libraries/STM32H7xx_HAL/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_crc.c
+        - file: ../libraries/STM32H7xx_HAL/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cryp_ex.c
+        - file: ../libraries/STM32H7xx_HAL/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr.c
+        - file: ../libraries/STM32H7xx_HAL/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_sram.c
+        - file: ../libraries/STM32H7xx_HAL/CMSIS/Device/ST/STM32H7xx/Source/Templates/system_stm32h7xx.c
+        - file: ../libraries/STM32H7xx_HAL/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c
+        - file: ../libraries/STM32H7xx_HAL/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c
+        - file: ../libraries/STM32H7xx_HAL/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c
+        - file: ../libraries/STM32H7xx_HAL/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_usart_ex.c
+        - file: ../libraries/STM32H7xx_HAL/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c
+        - file: ../libraries/STM32H7xx_HAL/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cryp.c

@@ -1,0 +1,40 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "D:/opensource/rt-thread-v5.2.2/bsp/stm32/stm32h743-fire-H743XIH6pro/tmp/CMakeFiles/project+rtthread-executes"
+		},
+		{
+			"file" : "D:/opensource/rt-thread-v5.2.2/bsp/stm32/stm32h743-fire-H743XIH6pro/tmp/CMakeFiles/project+rtthread-executes.rule"
+		},
+		{
+			"file" : "D:/opensource/rt-thread-v5.2.2/bsp/stm32/stm32h743-fire-H743XIH6pro/tmp/project+rtthread/src/project+rtthread-stamp/project+rtthread-executes.rule"
+		},
+		{
+			"file" : "D:/opensource/rt-thread-v5.2.2/bsp/stm32/stm32h743-fire-H743XIH6pro/tmp/project+rtthread/src/project+rtthread-stamp/project+rtthread-build.rule"
+		},
+		{
+			"file" : "D:/opensource/rt-thread-v5.2.2/bsp/stm32/stm32h743-fire-H743XIH6pro/tmp/project+rtthread/src/project+rtthread-stamp/project+rtthread-configure.rule"
+		},
+		{
+			"file" : "D:/opensource/rt-thread-v5.2.2/bsp/stm32/stm32h743-fire-H743XIH6pro/tmp/project+rtthread/src/project+rtthread-stamp/project+rtthread-patch.rule"
+		},
+		{
+			"file" : "D:/opensource/rt-thread-v5.2.2/bsp/stm32/stm32h743-fire-H743XIH6pro/tmp/project+rtthread/src/project+rtthread-stamp/project+rtthread-update.rule"
+		},
+		{
+			"file" : "D:/opensource/rt-thread-v5.2.2/bsp/stm32/stm32h743-fire-H743XIH6pro/tmp/project+rtthread/src/project+rtthread-stamp/project+rtthread-download.rule"
+		},
+		{
+			"file" : "D:/opensource/rt-thread-v5.2.2/bsp/stm32/stm32h743-fire-H743XIH6pro/tmp/project+rtthread/src/project+rtthread-stamp/project+rtthread-mkdir.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"project+rtthread"
+		],
+		"name" : "project+rtthread-executes"
+	}
+}
